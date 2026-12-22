@@ -1,0 +1,70 @@
+SCHEMA DE CONCEPTION (Partie 1.3)
+=================================
+
+Hierarchie de classes :
+
+                        +-----------------------------------+
+                        |            Equipement             |   <<classe abstraite>>
+                        +-----------------------------------+
+                        | - id : int                        |
+                        | - numeroSerie : std::string       |
+                        | - marque : std::string            |
+                        | - modele : std::string            |
+                        | - anneeAcquisition : int          |
+                        | - prixAchat : double              |
+                        | - etat : EtatEquipement           |
+                        | - prochainId : static int         |
+                        | - nbEquipementsActifs : static int|
+                        +-----------------------------------+
+                        | + getId() const ...               |
+                        | + changerEtat(...)                |
+                        | + afficherInfos() const virtual   |
+                        | + calculerCoutMaintenance() = 0   |
+                        | + getCategorie() = 0              |
+                        | + virtual ~Equipement()           |
+                        +-----------------------------------+
+                                   ^
+                                   | heritage public
+              +--------------------+--------------------+
+              |                    |                    |
++----------------------+ +-----------------+ +----------------------+
+|      PosteTravail    | |     Serveur     | |   EquipementReseau   |
++----------------------+ +-----------------+ +----------------------+
+| - os : string        | | - nbCoeurs: int | | - nbPorts : int      |
+| - ramGo : int        | | - stockageTo    | | - debitGbps : double |
+| - utilisateur:string | | - estVirtualise | | - adresseIP : string |
++----------------------+ +-----------------+ +----------------------+
+| + affecterUtilisateur| | + afficherInfos | | + afficherInfos      |
+| + calculerCout...    | | + calculerCout..| | + calculerCout...    |
++----------------------+ +-----------------+ +----------------------+
+
+
+Composition (le parc POSSEDE ses equipements) :
+
+    +------------------------------+          1        *
+    |      ParcInformatique        |---------------------------> Equipement
+    +------------------------------+  std::vector<std::unique_ptr<Equipement>>
+    | - equipements                |        <<composition>>
+    +------------------------------+
+    | + ajouterEquipement(...)     |
+    | + rechercherParId(id) const  |
+    | + rechercherParNumeroSerie() |
+    | + supprimerEquipement(id)    |
+    | + afficherInventaire() const |
+    | + afficherParEtat(...) const |
+    | + calculerCoutTotal...()     |
+    +------------------------------+
+
+
+Enumeration :  EtatEquipement = { EN_SERVICE, EN_MAINTENANCE, HORS_SERVICE }
+
+
+Justification en quelques lignes :
+- Equipement factorise tout ce qui est commun (identite, prix, etat, cycle de vie)
+  et impose un contrat (cout de maintenance, categorie, affichage) via des
+  methodes virtuelles pures.
+- Les trois classes derivees n'apportent que leurs attributs propres et leur
+  implementation du calcul de maintenance et de l'affichage.
+- ParcInformatique ne connait que le type de base Equipement : il manipule des
+  unique_ptr<Equipement> et ne depend donc d'aucune categorie concrete.
+  Ajouter une ImprimanteReseau ne demandera aucune modification du parc.

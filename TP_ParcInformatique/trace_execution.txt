@@ -1,0 +1,74 @@
+﻿
+=== AJOUT DES EQUIPEMENTS ===
+Ajout refuse : le numero de serie HPE-SRV-104 existe deja.
+
+=== RECHERCHE ET AFFECTATION ===
+Utilisateur affecte au poste #2.
+
+=== CHANGEMENTS D'ETAT ===
+Serveur #3 mis en maintenance.
+Equipement reseau #5 hors service, maintenance = 0.00 DH
+Changement refuse : Un equipement hors service ne peut plus changer d'etat.
+
+=== INVENTAIRE ===
+=== INVENTAIRE COMPLET DU PARC INFORMATIQUE ===
+[ID #1] Poste de travail | SN : DELL-2024-001 | Dell Latitude 5540 (2024)
+Etat: En service | Prix achat: 14000.00 DH | Maintenance/an: 725.00 DH
+Details: OS=Ubuntu 24.04 LTS | RAM=64 Go | Utilisateur=M. Ben Abdellah
+--------------------------------------------------------------------------------
+[ID #2] Poste de travail | SN : HP-2023-014 | HP EliteBook 840 G9 (2023)
+Etat: En service | Prix achat: 12500.00 DH | Maintenance/an: 625.00 DH
+Details: OS=Windows 11 Pro | RAM=16 Go | Utilisateur=Mme Salma Idrissi
+--------------------------------------------------------------------------------
+[ID #3] Serveur | SN : HPE-SRV-104 | HPE ProLiant DL380 (2023)
+Etat: En maintenance | Prix achat: 65000.00 DH | Maintenance/an: 6740.00 DH
+Details: CPU=32 coeurs | Stockage=8.00 To | Virtualise=Oui
+--------------------------------------------------------------------------------
+[ID #4] Serveur | SN : DELL-SRV-220 | Dell PowerEdge R750 (2022)
+Etat: En service | Prix achat: 48000.00 DH | Maintenance/an: 4800.00 DH
+Details: CPU=8 coeurs | Stockage=4.00 To | Virtualise=Non
+--------------------------------------------------------------------------------
+[ID #5] Equipement reseau | SN : CSCO-SW-09 | Cisco Catalyst 9200 (2022)
+Etat: Hors service | Prix achat: 22000.00 DH | Maintenance/an: 0.00 DH
+Details: Ports=48 | Debit=10.00 Gbps | IP Admin=192.168.10.1
+--------------------------------------------------------------------------------
+[ID #6] Equipement reseau | SN : CSCO-RT-03 | Cisco ISR 4331 (2021)
+Etat: En service | Prix achat: 18000.00 DH | Maintenance/an: 1260.00 DH
+Details: Ports=8 | Debit=1.00 Gbps | IP Admin=192.168.10.254
+--------------------------------------------------------------------------------
+================================================================================
+
+=== EQUIPEMENTS : En service ===
+[ID #1] Poste de travail | SN : DELL-2024-001 | Dell Latitude 5540 (2024)
+Etat: En service | Prix achat: 14000.00 DH | Maintenance/an: 725.00 DH
+Details: OS=Ubuntu 24.04 LTS | RAM=64 Go | Utilisateur=M. Ben Abdellah
+--------------------------------------------------------------------------------
+[ID #2] Poste de travail | SN : HP-2023-014 | HP EliteBook 840 G9 (2023)
+Etat: En service | Prix achat: 12500.00 DH | Maintenance/an: 625.00 DH
+Details: OS=Windows 11 Pro | RAM=16 Go | Utilisateur=Mme Salma Idrissi
+--------------------------------------------------------------------------------
+[ID #4] Serveur | SN : DELL-SRV-220 | Dell PowerEdge R750 (2022)
+Etat: En service | Prix achat: 48000.00 DH | Maintenance/an: 4800.00 DH
+Details: CPU=8 coeurs | Stockage=4.00 To | Virtualise=Non
+--------------------------------------------------------------------------------
+[ID #6] Equipement reseau | SN : CSCO-RT-03 | Cisco ISR 4331 (2021)
+Etat: En service | Prix achat: 18000.00 DH | Maintenance/an: 1260.00 DH
+Details: Ports=8 | Debit=1.00 Gbps | IP Admin=192.168.10.254
+--------------------------------------------------------------------------------
+
+=== RECAPITULATIF ===
+Equipements actifs en memoire : 6
+Cout total d'acquisition : 179500.00 DH
+Cout annuel de maintenance : 14150.00 DH
+
+=== SUPPRESSION ===
+Equipement #4 supprime.
+Equipements actifs en memoire : 5
+Cout total d'acquisition : 131500.00 DH
+Cout annuel de maintenance : 9350.00 DH
+
+=== CYCLE DE VIE ===
+Avant le bloc : 5
+Dans le bloc : 8
+id original = 8, id copie = 9, id dynamique = 10
+Apres le bloc : 5
